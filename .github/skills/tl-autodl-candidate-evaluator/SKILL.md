@@ -19,3 +19,11 @@ Use this skill when working on this repository’s consumer workflow or explaini
 - Do not perform a deep audit of the upstream project or invent undocumented APIs, implementation details, test results, or workflow availability.
 - Do not run training, benchmarks, GPU workloads, or other expensive or hardware-affecting checks; this consumer documents no such purpose.
 - Report exactly what files or configuration were inspected and what static/syntax check, if any, was performed. Distinguish a syntax check from runtime, behavioral, or hardware validation, and state any unverified upstream workflow/ref prerequisite or other limitation.
+
+## Zenith Training and Brainwave Inference Context
+
+- Perform model training locally in the configured Zenith environment. Project Brainwave is an FPGA target for inference with an already-trained model; it is not a training accelerator.
+- Keep training, model conversion/compatibility, and inference/deployment as separate stages. Treat Brainwave as a possible inference destination only after training has produced an identified artifact.
+- Do not assume a Zenith runner, hardware details, commands, data or artifact paths, resource limits, Brainwave model format, compiler/runtime, endpoint, service, or credentials. Follow only configuration documented in the project or explicitly supplied by the user; identify missing requirements instead of guessing.
+- Do not start or resume training, consume compute, incur costs, deploy, or invoke inference unless explicitly requested and the relevant authorized configuration is available. Do not claim target compatibility or successful execution without validation evidence.
+- Protect datasets, checkpoints, model artifacts, and credentials; keep them in authorized locations, preserve existing outputs, and respect applicable data/model licenses and approvals.
